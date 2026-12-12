@@ -8,6 +8,10 @@ export class UsersService {
   constructor(@InjectRepository(User) private repo: Repository<User>) {}
 
   create(email: string, password: string) {
+    // with creation of new entity we first need to use create and then save
+    // it has to work this way if we want to run hooks in user.entity
+    // it won't work if we don't use create method and then provide
+    // object to save method
     const user = this.repo.create({ email, password });
 
     return this.repo.save(user);
