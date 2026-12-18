@@ -29,8 +29,6 @@ export class UsersController {
   @UseInterceptors(SerializeInterceptor)
   @Get('/:id')
   async findUser(@Param('id') id: string) {
-    console.log('Handler is running');
-
     const user = await this.usersService.findOne(parseInt(id));
 
     if (!user) {
