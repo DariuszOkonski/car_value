@@ -16,7 +16,7 @@ GET http://localhost:3000/auth?email=abc@abc.com
 DELETE http://localhost:3000/auth/4
 
 ### Update a user
-PATCH http://localhost:3000/auth/31
+PATCH http://localhost:3000/auth/1
 Content-Type: application/json
 {
   "password": "aaa"
